@@ -10,21 +10,81 @@ English · [简体中文](README.zh-CN.md)
 
 [Install](#install) · [Try a prompt](#try-it-on-a-screen-recording) · [Download ZIP](https://github.com/Fable-Forge/show2build/archive/refs/heads/main.zip)
 
-### A demo in seven seconds
+### Can you spot the risk in 7 seconds?
 
-> “When I switch orders, keep the right shipment on screen, even if the previous request finishes late.”
+> “Sometimes I switch orders and see the wrong shipment. How would you test the fix?”
 
-![Order B stays Delivered when the slower response for order A arrives](examples/orders.gif)
+![Order A and B load at different speeds during a quick switch](examples/orders.gif)
 
-Open [examples/orders.html](examples/orders.html) locally and click **Run test**. A takes four seconds. B takes one. Watch the last line when A finally returns. This browser recording shows the acceptance test with simulated data. It covers the result only.
+**What should still be on screen at 5 seconds?** Watch the last line.
 
-### Three ways to use Show2Build
+<details>
+<summary><strong>Reveal the answer and the test</strong></summary>
 
-| What you show | What to ask for |
+| GIF time | What you can see |
 | --- | --- |
-| A repetitive workflow | “Keep the approval step. Remove the copy and paste. Give me a plan only.” |
-| A movement filmed on your phone | “Implement this recovery timing in the existing controller. Keep the current input bindings.” |
-| Two versions of an interaction | “Find the first frame where they diverge and explain how to reproduce it.” |
+| 1.0 s | Order A starts loading. |
+| 2.5 s | The selection moves to B while A is still pending. |
+| 3.5 s | B shows **Delivered**. |
+| 5.0 s | A returns late. B still shows **Delivered**. |
+
+**Pass condition** — After switching to B, never show A’s status, even for one frame. The GIF samples two frames per second, so it can miss a brief flicker. Check every status change in the browser to catch that case.
+
+</details>
+
+**Try it without recording anything.** [Download the ZIP](https://github.com/Fable-Forge/show2build/archive/refs/heads/main.zip), unzip it, open examples/orders.html locally and click **Run test**. It uses simulated data and runs offline. The GIF shows the test result only.
+
+With the skill installed, open this repository in Codex and paste the prompt below.
+
+```text
+$show2build
+Inspect examples/orders.gif and predict what should happen when A returns late.
+Run examples/orders.html in a browser. Observe every change to the order
+and shipment status during Run test. Compare the result with the GIF.
+Separate visible evidence from runtime checks. Flag anything you could not
+run. Leave the files unchanged.
+```
+
+### Pick a task and copy a prompt
+
+<details>
+<summary><strong>Plan a shortcut</strong> · Keep the approval step</summary>
+
+```text
+$show2build
+Watch my screen recording. I want to stop copying customer IDs between tabs.
+Identify which steps can go and which permissions and approvals must stay.
+Give me a plan and one failure case. Do not change files or submit forms.
+```
+
+</details>
+
+<details>
+<summary><strong>Build a movement</strong> · Match the landing</summary>
+
+```text
+$show2build
+Use my phone clip to adjust the landing and recovery in this project.
+Keep the existing key bindings and collision rules. Compare the first
+foot contact and the return to player control. Mark any timing estimates.
+```
+
+</details>
+
+<details>
+<summary><strong>Review two versions</strong> · Find the first mismatch</summary>
+
+```text
+$show2build
+Align reference.mp4 and current.mp4 at the first click. Find the first
+visible difference and give timestamps for both clips. Explain how to
+reproduce it and what remains uncertain. Review only.
+```
+
+</details>
+
+**Recording tip** — Show the starting state, perform one action, then pause on the result. Say which step you want to remove. Hide personal information before recording.
+
 
 ## Why this exists
 
