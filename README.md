@@ -1,8 +1,30 @@
-# Demonstration-Driven Development
+# Show2Build
 
 English · [简体中文](README.zh-CN.md)
 
-A Codex skill for turning a recording into a behavior you can test. Show a movement, narrate a frustrating workflow, or provide two clips to compare. Choose whether Codex should extract requirements, propose a change, implement it, or review the result.
+## Show it. AI builds it.
+
+**Why describe it when you can show it?** Give Codex a screen recording or a real-world demonstration. Show2Build helps it identify what you want to change, implement the behavior you approve, and compare the result with your recording.
+
+**Record → Understand → Build → Verify** · Demonstration-Driven Development for AI agents
+
+[Install](#install) · [Try a prompt](#try-it-on-a-screen-recording) · [Download ZIP](https://github.com/Fable-Forge/show2build/archive/refs/heads/main.zip)
+
+### A demo in seven seconds
+
+> “When I switch orders, keep the right shipment on screen, even if the previous request finishes late.”
+
+![Order B stays Delivered when the slower response for order A arrives](examples/orders.gif)
+
+Open [examples/orders.html](examples/orders.html) locally and click **Run test**. A takes four seconds. B takes one. Watch the last line when A finally returns. This browser recording shows the acceptance test with simulated data. It covers the result only.
+
+### Three ways to use Show2Build
+
+| What you show | What to ask for |
+| --- | --- |
+| A repetitive workflow | “Keep the approval step. Remove the copy and paste. Give me a plan only.” |
+| A movement filmed on your phone | “Implement this recovery timing in the existing controller. Keep the current input bindings.” |
+| Two versions of an interaction | “Find the first frame where they diverge and explain how to reproduce it.” |
 
 ## Why this exists
 
@@ -26,29 +48,31 @@ You need Git and a Codex environment that loads local skills. These commands use
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null
-git clone https://github.com/Fable-Forge/demonstration-driven-development.git "$HOME/.codex/skills/demonstration-driven-development"
+git clone https://github.com/Fable-Forge/show2build.git "$HOME/.codex/skills/show2build"
 ```
 
 **macOS · Linux**
 
 ```sh
 mkdir -p "$HOME/.codex/skills"
-git clone https://github.com/Fable-Forge/demonstration-driven-development.git "$HOME/.codex/skills/demonstration-driven-development"
+git clone https://github.com/Fable-Forge/show2build.git "$HOME/.codex/skills/show2build"
 ```
 
-Start a new Codex conversation in the target project. Type `$demonstration-driven-development` and attach a recording or provide an accessible path. The [instructions](SKILL.md) and [UI metadata](agents/openai.yaml) are in Chinese. You can request English output.
+If you downloaded the ZIP, copy the extracted folder to the same destination and name it `show2build`. If migrating from `demonstration-driven-development`, keep only one active installation after preserving any local edits.
+
+Start a new Codex conversation in the target project. Type `$show2build` and attach a recording or provide an accessible path. The [instructions](SKILL.md) and [UI metadata](agents/openai.yaml) are in Chinese. You can request English output.
 
 ## Try it on a screen recording
 
 Suppose an operator copies an order ID, opens a second tool and pastes the ID to look up a shipment. The recording shows a workaround the operator wants to remove. Say which part matters.
 
-> $demonstration-driven-development Watch the attached recording. I want shipment status on the order page. Identify the current workaround, desired behavior and acceptance checks. Answer in English. Leave the project unchanged.
+> $show2build Watch the attached recording. I want shipment status on the order page. Identify the current workaround, desired behavior and acceptance checks. Answer in English. Leave the project unchanged.
 
 A useful acceptance check is to open order A, then switch to order B while A is still loading. If A finishes last, its shipment must never appear on B. That check is a proposed test derived from the goal, not an event observed in the recording.
 
 When you want an implementation, follow up with a scope and a way to verify it.
 
-> $demonstration-driven-development Implement inline shipment status in the existing order view. Reuse the current permissions. Test the order switch with fixtures and report what you could verify.
+> $show2build Implement inline shipment status in the existing order view. Reuse the current permissions. Test the order switch with fixtures and report what you could verify.
 
 For comparison only, supply the original and a new recording. Ask for matching timestamps, the first visible divergence and any checks that still require runtime access.
 

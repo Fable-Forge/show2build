@@ -1,4 +1,4 @@
 interface:
-  display_name: "演示驱动开发"
+  display_name: "Show2Build · 演示驱动开发"
   short_description: "从真人示范或操作录屏提取需求，按授权实现并对照原片验收"
-  default_prompt: "用 $demonstration-driven-development 分析这段演示，把目标行为实现到当前项目，并逐项对照视频验证。"
+  default_prompt: "用 $show2build 分析这段演示，把目标行为实现到当前项目，并逐项对照视频验证。"

@@ -1,8 +1,30 @@
-# 演示驱动开发
+# Show2Build · 演示驱动开发
 
 [English](README.md) · 简体中文
 
-把一段视频变成可以验收的需求。你可以示范一个动作，录下反复操作的过程，或拿两段视频让 Codex 对比。你来决定这次做到哪一步，从提取需求、设计方案，到动手实现、对照复验都可以。
+## Show it. AI builds it.
+
+**能演示，何必费力描述？** 给 Codex 一段操作录屏或真人示范。Show2Build 帮它找出你想改的行为，在授权范围内实现，再对照原片验收。
+
+**录制 → 理解 → 实现 → 验收** · Demonstration-Driven Development
+
+[安装](#安装) · [试用提示词](#用一段录屏试试看) · [下载 ZIP](https://github.com/Fable-Forge/show2build/archive/refs/heads/main.zip)
+
+### 七秒看懂一个验收场景
+
+> “我切换订单后，上一笔订单的物流就算晚到，也别把当前订单的结果覆盖掉。”
+
+![切换到订单 B 后，订单 A 的结果晚到，B 仍显示已送达](examples/orders.gif)
+
+下载后用浏览器打开 [examples/orders.html](examples/orders.html)，点击 **Run test**。A 要等四秒，B 只要一秒。留意最后一行，A 的结果回来时，页面仍显示 B 已送达。动图录自浏览器中的模拟数据测试，只展示验收环节。
+
+### 三种用法
+
+| 你演示什么 | 可以这样说 |
+| --- | --- |
+| 重复的软件操作 | “保留审批，省掉复制粘贴。这次只给方案。” |
+| 手机拍摄的动作 | “按这个起身节奏调整现有角色控制器，保留原键位。” |
+| 两版交互录屏 | “找出最早出现差异的那一帧，告诉我怎么复现。” |
 
 ## 为什么做这个 Skill
 
@@ -26,29 +48,31 @@
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null
-git clone https://github.com/Fable-Forge/demonstration-driven-development.git "$HOME/.codex/skills/demonstration-driven-development"
+git clone https://github.com/Fable-Forge/show2build.git "$HOME/.codex/skills/show2build"
 ```
 
 **macOS · Linux**
 
 ```sh
 mkdir -p "$HOME/.codex/skills"
-git clone https://github.com/Fable-Forge/demonstration-driven-development.git "$HOME/.codex/skills/demonstration-driven-development"
+git clone https://github.com/Fable-Forge/show2build.git "$HOME/.codex/skills/show2build"
 ```
 
-在目标项目里新开一个 Codex 对话，输入 `$demonstration-driven-development`，附上视频或提供可读取的路径。可以直接查看[技能指令](SKILL.md)和[界面配置](agents/openai.yaml)。
+使用 ZIP 安装时，请把解压后的文件夹放进同一技能目录，并命名为 `show2build`。从旧版 `demonstration-driven-development` 迁移时，先保留自己的修改，再确保只有一个版本处于启用状态。
+
+在目标项目里新开一个 Codex 对话，输入 `$show2build`，附上视频或提供可读取的路径。可以直接查看[技能指令](SKILL.md)和[界面配置](agents/openai.yaml)。
 
 ## 用一段录屏试试看
 
 假设同事每次查物流，都要复制订单号、切到另一个系统、再粘贴查询。录屏里最醒目的动作，恰好是同事想省掉的步骤。可以这样说。
 
-> $demonstration-driven-development 看这段录屏。我想在订单页直接看到物流。请区分现在的绕路操作和目标行为，列出验收方法。本轮只分析，不改项目。
+> $show2build 看这段录屏。我想在订单页直接看到物流。请区分现在的绕路操作和目标行为，列出验收方法。本轮只分析，不改项目。
 
 一个值得补充的测试是，打开订单 A，趁物流还没加载完就切到订单 B。即使 A 的结果最后才返回，也不能显示在 B 的页面上。这条测试来自对业务目标的推导，不能写成视频里已经出现的故障。
 
 准备开发时，再给出修改范围和验收条件。
 
-> $demonstration-driven-development 在现有订单页实现物流展示，沿用当前权限。用测试数据验证快速切换订单的场景，说明哪些结果已确认。
+> $show2build 在现有订单页实现物流展示，沿用当前权限。用测试数据验证快速切换订单的场景，说明哪些结果已确认。
 
 如果只想验收，就同时提供原片和新版录屏，要求列出对应时间点、最早出现差异的位置，以及还需要进入系统验证的项目。
 
