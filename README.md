@@ -1,8 +1,8 @@
 # Show2Build
 
-English · [简体中文](README.zh-CN.md)
+![Show2Build — Show it. AI builds it. A runner becomes a 3D character mid-leap.](assets/show2build.jpg)
 
-## Show it. AI builds it.
+English · [简体中文](README.zh-CN.md)
 
 **Why describe it when you can show it?** Give Codex a screen recording or a real-world demonstration. Show2Build helps it identify what you want to change, implement the behavior you approve, and compare the result with your recording.
 

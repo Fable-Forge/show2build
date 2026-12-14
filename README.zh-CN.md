@@ -1,8 +1,8 @@
 # Show2Build · 演示驱动开发
 
-[English](README.md) · 简体中文
+![Show2Build · 演示驱动开发 — 真人在跃起时化为三维角色。Show it. AI builds it.](assets/show2build.jpg)
 
-## Show it. AI builds it.
+[English](README.md) · 简体中文
 
 **能演示，何必费力描述？** 给 Codex 一段操作录屏或真人示范。Show2Build 帮它找出你想改的行为，在授权范围内实现，再对照原片验收。
 
